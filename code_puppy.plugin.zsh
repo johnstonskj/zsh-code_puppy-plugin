@@ -30,7 +30,7 @@ code_puppy_plugin_init() {
     builtin emulate -L zsh
 
     @zplugins_envvar_save code_puppy CODE_PUPPY_HOME
-    CODE_PUPPY_HOME="${CODE_PUPPY_HOME:${HOME}/.code-puppy-venv}"
+    CODE_PUPPY_HOME=${CODE_PUPPY_HOME:-"${HOME}/.code-puppy-venv"}
 
     @zplugins_add_to_path code_puppy "${CODE_PUPPY_HOME}/bin"    
 
