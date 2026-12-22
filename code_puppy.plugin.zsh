@@ -8,15 +8,15 @@
 #
 # @description
 #
-# Manage the code-puppy home env-var and alias.
+# Manage the code-puppy name and alias.
 #
 # ### Public Variables
 #
-# * **CODE_PUPPY_HOME**: location for the code-puppy virtual environment.
+# * **CODE_PUPPY_NAME**: name for the code-puppy default instance.
 #
 
 typeset -gi EC_SUCCESS
-typeset -g CODE_PUPPY_HOME
+typeset -g CODE_PUPPY_NAME
 
 #
 # @description
@@ -29,11 +29,21 @@ typeset -g CODE_PUPPY_HOME
 code_puppy_plugin_init() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_save code_puppy CODE_PUPPY_HOME
-    CODE_PUPPY_HOME=${CODE_PUPPY_HOME:-"${HOME}/.code-puppy-venv"}
+    @zplugins_envvar_save code_puppy CODE_PUPPY_NAME
+    CODE_PUPPY_NAME=${CODE_PUPPY_NAME:-rover}
 
-    @zplugins_add_to_path code_puppy "${CODE_PUPPY_HOME}/bin"    
     @zplugins_define_alias code_puppy dipshit $(which code-puppy)
+
+    local config_file="$(xdg_config_for code_puppy create)/puppy.cfg"
+
+    if [[ ! -f "${config_file}" ]]; then
+        local name="$(git config user.name |cut -d' ' -f1)" || "Master"
+        cat << EOF > ${config_dir}
+[puppy]
+puppy_name = dipshit
+owner_name = Simon
+EOF
+    fi
 
     return ${EC_SUCCESS}
 }
@@ -48,7 +58,7 @@ code_puppy_plugin_init() {
 code_puppy_plugin_unload() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_restore code_puppy CODE_PUPPY_HOME
+    @zplugins_envvar_restore code_puppy CODE_PUPPY_NAME
 
     return ${EC_SUCCESS}
 }
