@@ -33,6 +33,7 @@ code_puppy_plugin_init() {
     CODE_PUPPY_HOME=${CODE_PUPPY_HOME:-"${HOME}/.code-puppy-venv"}
 
     @zplugins_add_to_path code_puppy "${CODE_PUPPY_HOME}/bin"    
+    @zplugins_define_alias code_puppy dipshit $(which code-puppy)
 
     return ${EC_SUCCESS}
 }
