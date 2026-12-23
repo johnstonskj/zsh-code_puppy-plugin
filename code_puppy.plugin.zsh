@@ -16,6 +16,7 @@
 #
 
 typeset -gi EC_SUCCESS
+
 typeset -g CODE_PUPPY_NAME
 
 #
@@ -29,10 +30,10 @@ typeset -g CODE_PUPPY_NAME
 code_puppy_plugin_init() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_save code_puppy CODE_PUPPY_NAME
+    zplugins_envvar_save code_puppy CODE_PUPPY_NAME
     CODE_PUPPY_NAME=${CODE_PUPPY_NAME:-rover}
 
-    @zplugins_define_alias code_puppy dipshit $(which code-puppy)
+    zplugins_define_alias code_puppy dipshit $(which code-puppy)
 
     local config_file="$(xdg_config_for code_puppy create)/puppy.cfg"
 
@@ -58,7 +59,7 @@ EOF
 code_puppy_plugin_unload() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_restore code_puppy CODE_PUPPY_NAME
+    zplugins_envvar_restore code_puppy CODE_PUPPY_NAME
 
     return ${EC_SUCCESS}
 }
