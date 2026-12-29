@@ -8,7 +8,8 @@
 #
 # @description
 #
-# Manage the code-puppy name and alias.
+# Manage the code-puppy name and alias, this includes creating a config file if one
+# doesn't exist.
 #
 # ### Public Variables
 #
